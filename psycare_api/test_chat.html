@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Test Chat PsyCare</h3>
+
+<textarea id="pesan" placeholder="Tulis pesan..."></textarea>
+<br><br>
+<button onclick="kirimPesan()">Kirim Pesan</button>
+
+<p id="hasil"></p>
+
+<script>
+async function kirimPesan() {
+    const pesan = document.getElementById("pesan").value;
+
+    const response = await fetch("kirim_pesan.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            consultation_id: 1,
+            sender_id: 1,
+            pesan: pesan
+        })
+    });
+
+    const data = await response.json();
+    document.getElementById("hasil").innerText = data.message;
+}
+</script>
+</body>
+</html>

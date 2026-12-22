@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login PsyCare</title>
+</head>
+<body>
+
+    <h2>Login PsyCare</h2>
+
+    <form id="loginForm">
+        <p>Email:</p>
+        <input type="email" id="email" required>
+
+        <p>Password:</p>
+        <input type="password" id="password" required>
+
+        <br><br>
+
+        <button type="submit" id="btnLogin">LOGIN</button>
+    </form>
+
+    <h3 id="hasil"></h3>
+
+    <script>
+        const form = document.getElementById("loginForm");
+
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const hasil = document.getElementById("hasil");
+
+            hasil.innerText = "Sedang memeriksa...";
+
+            try {
+                const response = await fetch("login.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+                hasil.innerText = data.pesan;
+
+            } catch (error) {
+                hasil.innerText = "Terjadi kesalahan: " + error.message;
+            }
+        });
+    </script>
+
+</body>
+</html>

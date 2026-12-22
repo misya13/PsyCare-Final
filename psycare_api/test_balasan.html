@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Balasan Psikolog</title>
+</head>
+<body>
+    <h3>Balas Pesan sebagai Psikolog</h3>
+
+    <textarea id="pesan" placeholder="Tulis balasan psikolog"></textarea>
+    <br><br>
+
+    <button onclick="kirimBalasan()">Kirim Balasan</button>
+
+    <p id="hasil"></p>
+
+    <script>
+    function kirimBalasan() {
+        const pesan = document.getElementById("pesan").value;
+
+        fetch("balas_pesan.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                consultation_id: 1,
+                pesan: pesan
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("hasil").innerText =
+                JSON.stringify(data);
+        });
+    }
+    </script>
+</body>
+</html>
